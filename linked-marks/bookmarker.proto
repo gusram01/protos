@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+option go_package = "github.com/gusram01/protos";
+
+package bookmarker;
+
+message Bookmark {
+    string url = 1;
+    string user_id = 2;
+}
+
+message BookmarkRange {
+    bytes from_id = 1;
+    bytes to_id = 2;
+    string user_id = 3;
+}
+
+service Bookmarker {
+    rpc UpsertBookmark (Bookmark) returns (Bookmark);
+    rpc GetBookmarksBy (BookmarkRange) returns (stream Bookmark);
+}
